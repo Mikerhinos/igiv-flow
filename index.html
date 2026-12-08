@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f0">
+  <title>IgIV Flow · Simulation de garde</title>
+  <link rel="stylesheet" href="style.css?v=tutoriel-ei">
+  <script src="audio.js" defer></script>
+  <script src="game.js?v=tutoriel-ei" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✚</span><span>IgIV <strong>Flow</strong><small>Simulation de garde</small></span></div>
+      <div class="top-actions">
+        <button type="button" class="quiet" id="sound" aria-pressed="true">♫ <span>Son</span></button>
+        <button type="button" class="quiet" id="help">? <span>Aide</span></button>
+        <button type="button" class="quiet" id="results" hidden>Bilan</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="overview" aria-labelledby="page-title">
+      <div><div class="mode-line"><span class="mode-dot"></span><span id="mode-label">Garde standard</span></div><h1 id="page-title">Salle de soins</h1><p id="objective">Six lits ouverts. Le lit 1 vous guide sur son premier palier.</p></div>
+      <div class="metrics">
+        <div class="metric"><span>Temps de garde</span><strong id="game-clock">04:00</strong></div>
+        <div class="metric"><span>Dossiers traités</span><strong id="progress">0 <small>/ 6</small></strong></div>
+        <div class="metric score-metric">
+          <span>Note en direct</span><strong><b id="score">0</b><small> / 100</small></strong><small id="score-cap">Plafond 50 pts</small>
+        </div>
+        <button type="button" class="quiet mode-button" id="change-mode">Changer de mode</button>
+      </div>
+    </section>
+    <p id="score-change" class="score-change" role="status"></p>
+    <div class="workspace">
+      <section class="room-panel" aria-labelledby="room-title">
+        <div class="section-head"><div><h2 id="room-title">Service de médecine interne</h2><p id="room-caption">Sélectionnez un lit pour ouvrir le dossier.</p></div></div>
+        <div class="floor"><div id="ward" class="ward"></div></div>
+      </section>
+      <aside class="sidebar" aria-label="Suivi de garde">
+        <section class="queue" aria-labelledby="queue-title">
+          <div class="section-head"><div><h2 id="queue-title">Contrôles</h2><p id="queue-summary">Aucun contrôle en cours</p></div><span class="queue-count" id="due-count" aria-label="Contrôles dus">0</span></div>
+          <div id="queue-list"></div>
+          <p class="mobile-score"><strong id="mobile-score">Note : 0/100</strong><span id="mobile-score-change"></span></p>
+        </section>
+        <section class="desk" id="desk" aria-labelledby="desk-title"></section>
+      </aside>
+    </div>
+    <footer><span>Simulation pédagogique · Patients fictifs</span><span>Scénario à valider avec le protocole local avant diffusion.</span></footer>
+  </main>
+  <div id="announcements" class="visually-hidden" role="status" aria-atomic="true"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
